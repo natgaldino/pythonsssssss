@@ -1,0 +1,20 @@
+{% extends 'home.html' %}
+
+{% block title %} Os mais pedidos{% endblock %}
+
+{% block content %}
+    <h2>Confira os queridinhos da semana"</h2>
+
+<ul>
+    {% for produto in produtos %}
+        <li>
+            Produto: {{produto.nome}}
+            Descricao: {{produto.descricao}}
+            <img src="{{produto.imagem.url}}">
+        </li>
+    {% empty %}
+        <h3>Nenhum produto encontrado!</h3>
+    {% endfor %}
+</ul>
+
+{% endblock %}
